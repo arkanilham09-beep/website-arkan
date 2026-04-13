@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Bung Hatta - Proklamator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Bung Hatta</h1>
+            <p>Wakil Presiden Pertama & Pahlawan Kedaulatan</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="perjuangan.html">Perjuangan & Karakter</a>
+    </nav>
+
+    <main class="container">
+        <section class="about">
+            <h2>Tentang Perjuangan</h2>
+            <p>Mohammad Hatta adalah tokoh sentral dalam kemerdekaan Indonesia. Sebagai Wakil Presiden pertama, ia adalah diplomat ulung yang memperjuangkan pengakuan kedaulatan Indonesia di mata dunia, terutama melalui Konferensi Meja Bundar (KMB).</p>
+        </section>
+
+        <section class="biodata">
+            <h2>Biodata</h2>
+            <div class="bio-card">
+                <img src="https://via.placeholder.com/150" alt="Foto Mohammad">
+                <p><strong>Nama:</strong> Mohammad</p>
+                <p><strong>Lahir:</strong> Bukittinggi, 12 Agustus 1902</p>
+                <p><strong>Wafat:</strong> Jakarta, 14 Maret 1980</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Arsip Sejarah Bung Hatta</p>
+    </footer>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Perjuangan & Karakter - Bung Hatta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="perjuangan.html" class="active">Perjuangan & Karakter</a>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>Kontribusi untuk Indonesia</h2>
+            <ul>
+                <li>Memimpin delegasi Indonesia dalam Konferensi Meja Bundar.</li>
+                <li>Bapak Koperasi Indonesia yang memajukan ekonomi kerakyatan.</li>
+                <li>Menyusun teks proklamasi bersama Bung Karno.</li>
+            </ul>
+        </section>
+
+        <section id="editable-content">
+            <h2>Watak & Karakter</h2>
+            <p id="character-text">Bung Hatta dikenal sebagai pribadi yang sangat disiplin, jujur, hemat, dan memiliki kecintaan yang luar biasa terhadap buku.</p>
+        </section>
+
+        <section class="admin-panel">
+            <h3>Panel Admin (Edit Cepat)</h3>
+            <textarea id="admin-input" placeholder="Edit teks karakter di sini..."></textarea><br>
+            <button onclick="saveContent()">Simpan Perubahan</button>
+        </section>
+
+        <section class="contact">
+            <p>Hubungi Kami: <strong>087789573300</strong></p>
+        </section>
+    </main>
+
+    <script>
+        // Fungsi Admin Sederhana (Menggunakan LocalStorage)
+        function saveContent() {
+            const newText = document.getElementById('admin-input').value;
+            if(newText) {
+                localStorage.setItem('hattaCharacter', newText);
+                document.getElementById('character-text').innerText = newText;
+                alert('Konten berhasil diupdate!');
+            }
+        }
+
+        // Load konten saat halaman dibuka
+        window.onload = function() {
+            const savedText = localStorage.getItem('hattaCharacter');
+            if(savedText) {
+                document.getElementById('character-text').innerText = savedText;
+                document.getElementById('admin-input').value = savedText;
+            }
+        }
+    </script>
+</body>
+</html>
